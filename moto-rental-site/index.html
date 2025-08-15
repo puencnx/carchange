@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MotoRent — เช่ามอเตอร์ไซค์ง่าย โทนขาวดำ</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header class="header">
+  <div class="wrap header__inner">
+    <div class="brand">
+      <div class="logo" aria-hidden="true"></div>
+      <div class="brand__text">
+        <b>MotoRent</b><span>เช่ามอเตอร์ไซค์ง่าย • แจ้งเตือนครบ • แชทได้</span>
+      </div>
+    </div>
+    <form id="search" class="search" onsubmit="event.preventDefault(); renderList();">
+      <input type="text" id="loc" placeholder="สถานที่รับ (เช่น สนามบินสุวรรณภูมิ)" required />
+      <input type="datetime-local" id="start" required />
+      <input type="datetime-local" id="end" required />
+      <select id="engine">
+        <option value="any">cc ใดก็ได้</option>
+        <option value="110">110cc</option>
+        <option value="150">150cc</option>
+        <option value="300">300cc</option>
+        <option value="400">400cc</option>
+      </select>
+      <button type="submit">ค้นหา</button>
+    </form>
+  </div>
+</header>
+
+<main class="wrap main">
+  <div class="grid">
+    <aside class="filters card">
+      <h3>ฟิลเตอร์</h3>
+      <label>งบต่อวัน (บาท)
+        <input type="range" id="budget" min="150" max="1200" step="50" value="1200"
+               oninput="document.getElementById('budgetVal').textContent=this.value">
+      </label>
+      <div id="budgetVal" class="muted">1200</div>
+      <div class="row">
+        <label class="pill"><input type="checkbox" id="auto" checked> เกียร์ออโต้</label>
+        <label class="pill"><input type="checkbox" id="manual"> เกียร์ธรรมดา</label>
+      </div>
+      <div class="row">
+        <label class="pill"><input type="checkbox" id="insurance"> รวมประกัน</label>
+        <label class="pill"><input type="checkbox" id="delivery"> ส่งรถให้</label>
+      </div>
+    </aside>
+    <section class="list" id="list"></section>
+  </div>
+</main>
+
+<!-- Floating Chat Widget -->
+<div class="chat">
+  <div class="chat__header">
+    แชทกับผู้ขาย
+    <button class="icon-btn" onclick="toggleChat()" aria-label="ย่อ/ขยาย">▾</button>
+  </div>
+  <div class="chat__body" id="chatBody" aria-live="polite"></div>
+  <div class="chat__input">
+    <input id="chatText" placeholder="พิมพ์ข้อความ…" />
+    <button onclick="sendMsg()">ส่ง</button>
+  </div>
+  <div class="chat__ext">
+    <a href="#" onclick="openExternal('line');return false;">เปิด LINE</a>
+    <a href="#" onclick="openExternal('messenger');return false;">Messenger</a>
+  </div>
+</div>
+
+<!-- Detail / Checkout -->
+<div class="detail" id="detail" role="dialog" aria-modal="true">
+  <div class="panel">
+    <div class="gallery">
+      <img id="dImg" alt="รูปมอเตอร์ไซค์" />
+      <div class="badges" id="dBadges"></div>
+    </div>
+    <div class="side">
+      <h2 id="dTitle"></h2>
+      <div id="dBrand" class="muted"></div>
+      <div id="dLoc" class="muted"></div>
+      <div id="dPrice" class="price-break"></div>
+
+      <h3>การแจ้งเตือนรับ–คืน</h3>
+      <label>เตือนล่วงหน้า
+        <select id="alertLead">
+          <option value="15">15 นาที</option>
+          <option value="60">1 ชั่วโมง</option>
+          <option value="1440">24 ชั่วโมง</option>
+        </select>
+      </label>
+      <div class="notif">
+        <button onclick="makeICS('pickup')">เพิ่มลงปฏิทิน: รับรถ (.ics)</button>
+        <button onclick="makeICS('return')">เพิ่มลงปฏิทิน: คืนรถ (.ics)</button>
+        <button onclick="askBrowserNotif()">เปิดแจ้งเตือนเบราว์เซอร์</button>
+      </div>
+
+      <div class="row spread">
+        <button onclick="closeDetail()">ปิด</button>
+        <button class="primary" onclick="alert('จองสำเร็จ (ตัวอย่าง)')">ยืนยันการจอง</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">© 2025 MotoRent — ตัวอย่างต้นแบบโทนขาวดำ</footer>
+<script src="script.js"></script>
+</body>
+</html>
